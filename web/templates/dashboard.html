@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="night">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nocturne Control Center</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS Play CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- DaisyUI CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@4.12.2/dist/full.min.css" rel="stylesheet" type="text/css" />
+    <!-- HTMX CDN -->
+    <script src="https://unpkg.com/htmx.org@1.9.12"></script>
+    <!-- Apache ECharts CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.2/dist/echarts.min.js"></script>
+    <style>
+        body {
+            background-color: #0b1437;
+        }
+        .vision-panel {
+            background: rgba(17, 28, 68, 0.45);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 10px 40px 0 rgba(0, 0, 0, 0.45);
+        }
+        .hemisphere-bg {
+            background: radial-gradient(circle at 50% 100%, rgba(23, 42, 106, 0.65) 0%, rgba(11, 20, 55, 0.98) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .glow-red {
+            box-shadow: 0 0 30px rgba(227, 26, 26, 0.35);
+        }
+        .glow-primary {
+            box-shadow: 0 0 30px rgba(0, 117, 255, 0.15);
+        }
+        /* Custom scrollbar styling for futuristic feel */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(11, 20, 55, 0.5);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(0, 117, 255, 0.3);
+        }
+    </style>
+</head>
+<body class="min-h-screen text-white font-sans antialiased selection:bg-[#0075ff]/30 pb-12">
+
+    <!-- Top Navigation Header -->
+    <header class="border-b border-[#ffffff]/10 bg-[#111c44]/50 backdrop-blur-md px-10 py-5 flex items-center justify-between sticky top-0 z-50 shadow-xl">
+        <div class="flex items-center space-x-4">
+            <span class="text-3xl filter drop-shadow-[0_0_8px_rgba(0,117,255,0.5)]">🌌</span>
+            <div>
+                <h1 class="text-2xl font-black tracking-wider text-white font-sans">NOCTURNE OS</h1>
+                <p class="text-[9px] uppercase font-mono tracking-widest text-[#0075ff] font-bold mt-0.5">Quantum Cognitive Control Interface</p>
+            </div>
+        </div>
+
+        <!-- Interactive actions in header -->
+        <div class="flex items-center space-x-4">
+            <!-- Neon red interactive error injector button -->
+            <button hx-post="/api/nocturne/inject-error" 
+                    hx-swap="none" 
+                    class="btn btn-sm border-2 border-[#e31a1a] hover:bg-[#e31a1a] text-[#e31a1a] hover:text-white bg-transparent shadow-[0_0_10px_rgba(227,26,26,0.2)] hover:shadow-[0_0_20px_rgba(227,26,26,0.5)] transition-all duration-300 font-mono text-[10px] uppercase tracking-wider rounded-lg px-4 py-2 cursor-pointer font-bold">
+                ⚡ Inject Chaos Error
+            </button>
+            
+            <!-- Emergency Override Toggle -->
+            <div class="flex items-center space-x-4 bg-[#111c44]/90 rounded-full px-6 py-2.5 border border-[#ffffff]/15 shadow-inner">
+                <span class="text-xs font-mono font-bold uppercase tracking-widest text-[#e31a1a] animate-pulse">Emergency Override</span>
+                <input type="checkbox" 
+                       class="toggle toggle-error toggle-lg border-[#e31a1a]/40 bg-[#e31a1a]/10 checked:bg-[#e31a1a] shadow-[0_0_10px_rgba(227,26,26,0.15)] cursor-pointer" 
+                       hx-post="/api/nocturne/toggle-shield" 
+                       hx-swap="outerHTML"
+                       {% if emergency_override %}checked{% endif %} />
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Workspace Container -->
+    <main class="max-w-[1700px] w-full mx-auto px-10 mt-10">
+
+        <!-- Top Grid (4 Cards) -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+            <!-- Card 1: Muezzin Buffer -->
+            <div class="vision-panel rounded-[20px] p-5 flex items-center justify-between shadow-xl hover:border-[#ffffff]/20 transition-all duration-300">
+                <div>
+                    <p class="text-[9px] font-bold tracking-widest text-white/40 uppercase font-mono mb-1.5">Muezzin Buffer</p>
+                    <h3 class="text-xl font-mono font-black text-white">1,600 / 8,000 <span class="text-[10px] text-[#0075ff] font-bold">TKN</span></h3>
+                </div>
+                <div class="w-12 h-12 rounded-xl bg-[#0075ff]/20 flex items-center justify-center border border-[#0075ff]/30 text-xl text-[#0075ff] shadow-[0_0_15px_rgba(0,117,255,0.25)]">
+                    ⚙️
+                </div>
+            </div>
+
+            <!-- Card 2: Katib Active Scars -->
+            <div class="vision-panel rounded-[20px] p-5 flex items-center justify-between shadow-xl hover:border-[#ffffff]/20 transition-all duration-300">
+                <div>
+                    <p class="text-[9px] font-bold tracking-widest text-white/40 uppercase font-mono mb-1.5">Katib Active Scars</p>
+                    <h3 class="text-xl font-mono font-black text-white" id="active-scars-count">{{ cards|length }} <span class="text-[10px] text-[#05cd99] font-bold">CARDS</span></h3>
+                </div>
+                <div class="w-12 h-12 rounded-xl bg-[#05cd99]/20 flex items-center justify-center border border-[#05cd99]/30 text-xl text-[#05cd99] shadow-[0_0_15px_rgba(5,205,153,0.25)]">
+                    💾
+                </div>
+            </div>
+
+            <!-- Card 3: Covariance Step -->
+            <div class="vision-panel rounded-[20px] p-5 flex items-center justify-between shadow-xl hover:border-[#ffffff]/20 transition-all duration-300">
+                <div>
+                    <p class="text-[9px] font-bold tracking-widest text-white/40 uppercase font-mono mb-1.5">Covariance Step (sigma)</p>
+                    <h3 class="text-xl font-mono font-black text-white" id="val-sigma">{{ "%.4f"|format(sigma) }}</h3>
+                </div>
+                <div class="w-12 h-12 rounded-xl bg-[#0075ff]/20 flex items-center justify-center border border-[#0075ff]/30 text-xl text-[#0075ff] shadow-[0_0_15px_rgba(0,117,255,0.25)]">
+                    📊
+                </div>
+            </div>
+
+            <!-- Card 4: Manifold Panic Index -->
+            <div class="vision-panel rounded-[20px] p-5 flex items-center justify-between shadow-xl hover:border-[#ffffff]/20 transition-all duration-300">
+                <div>
+                    <p class="text-[9px] font-bold tracking-widest text-white/40 uppercase font-mono mb-1.5">Manifold Panic Index</p>
+                    <h3 class="text-xl font-mono font-black text-white" id="val-p-shield">{{ "%.4f"|format(p_shield) }}</h3>
+                </div>
+                <div id="panic-card-icon" class="w-12 h-12 rounded-xl {% if shield_active %}bg-[#e31a1a]/20 text-[#e31a1a] border border-[#e31a1a]/30 shadow-[0_0_15px_rgba(227,26,26,0.35)] animate-pulse{% else %}bg-[#0075ff]/20 text-[#0075ff] border border-[#0075ff]/30 shadow-[0_0_15px_rgba(0,117,255,0.25)]{% endif %} flex items-center justify-center text-xl">
+                    🔮
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Workspace Row (Katib Registry, Muezzin Graph, Pulse Sensor) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-8">
+            <!-- Left Panel: Katib Registry (5/12 Width) -->
+            <div class="vision-panel rounded-[20px] shadow-xl p-6 lg:col-span-5 flex flex-col h-[520px] overflow-hidden">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-md font-bold uppercase tracking-wider text-white">Katib Memory Registry</h2>
+                    <span class="text-xs font-mono text-white/40 uppercase">Interactive Context Pool</span>
+                </div>
+
+                <div class="flex-grow overflow-y-auto">
+                    <table class="table w-full border-collapse">
+                        <thead>
+                            <tr class="border-b border-[#ffffff]/10 text-white/40 uppercase tracking-widest text-[9px] font-mono">
+                                <th class="pb-3 text-left pl-0">ID / Type</th>
+                                <th class="pb-3 text-left">Content</th>
+                                <th class="pb-3 text-left">Tags</th>
+                                <th class="pb-3 text-left">Weight</th>
+                                <th class="pb-3 text-center pr-0">Utility</th>
+                            </tr>
+                        </thead>
+                        <tbody id="cards-container" hx-get="/api/nocturne/cards" hx-trigger="every 2s" hx-swap="innerHTML">
+                            {% include 'cards_partial.html' %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Middle Panel: Muezzin Context Engine (4/12 Width) -->
+            <div class="hemisphere-bg rounded-[20px] p-6 lg:col-span-4 flex flex-col h-[520px] justify-between shadow-2xl relative">
+                <div>
+                    <h2 class="text-md font-bold uppercase tracking-wider text-white">Muezzin Context Engine</h2>
+                    <p class="text-[9px] uppercase font-mono tracking-widest text-[#05cd99] font-bold mt-1">Tag Relationship Network</p>
+                </div>
+                
+                <!-- Tag Manifold Network graph container -->
+                <div id="tag-manifold-graph" class="w-full flex-grow mt-4 h-[350px]"></div>
+            </div>
+
+            <!-- Right Panel: Manifold Pulse Sensor (3/12 Width) -->
+            <div class="vision-panel rounded-[20px] p-6 lg:col-span-3 flex flex-col h-[520px] justify-between shadow-2xl relative">
+                <div class="mb-4">
+                    <h2 class="text-md font-bold uppercase tracking-wider text-white">Manifold Pulse Sensor</h2>
+                    <p class="text-[9px] uppercase font-mono tracking-widest text-[#0075ff] font-bold mt-1">Real-time threat evaluator</p>
+                </div>
+                
+                <!-- Pulse block updated by HTMX -->
+                <div id="pulse-container" hx-get="/api/nocturne/pulse" hx-trigger="every 2s" hx-swap="innerHTML" class="flex-grow flex flex-col justify-center">
+                    {% include 'pulse_partial.html' %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Row (Panic Chart) -->
+        <div id="bottom-panic-panel" class="vision-panel rounded-[20px] p-6 shadow-xl w-full transition-all duration-500 border {% if shield_active %}shadow-[0_0_20px_rgba(227,26,26,0.4)] border-[#e31a1a]/50 animate-pulse{% else %}border-[#ffffff]/10{% endif %}">
+            <div class="flex justify-between items-center mb-4">
+                <div>
+                    <h2 class="text-md font-bold uppercase tracking-wider text-white">Nocturne Core Manifold</h2>
+                    <p class="text-[9px] uppercase font-mono tracking-widest text-[#e31a1a] font-bold mt-1">P_Shield Signal Tracker</p>
+                </div>
+                <div class="text-xs font-mono text-white/40 uppercase">Real-Time telemetry</div>
+            </div>
+
+            <!-- ECharts panic history container -->
+            <div id="panic-history-chart" class="w-full h-[280px]"></div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="max-w-[1700px] w-full mx-auto px-10 mt-8 text-center text-[10px] font-mono text-white/20 uppercase tracking-widest">
+        Nocturne OS v1.0.0 | Cognitive Decay Coeff: 0.05/s | Vision UI Pro Engine
+    </footer>
+
+    <!-- ECharts Initialization Script -->
+    <script>
+        // Initialize Tag Manifold Graph
+        const manifoldChart = echarts.init(document.getElementById('tag-manifold-graph'));
+        const manifoldOption = {
+            tooltip: {
+                trigger: 'item',
+                backgroundColor: '#111c44',
+                borderColor: 'rgba(255, 255, 255, 0.1)',
+                textStyle: { color: '#fff', fontFamily: 'JetBrains Mono', fontSize: 10 },
+                formatter: '{b}'
+            },
+            series: [{
+                type: 'graph',
+                layout: 'force',
+                force: {
+                    repulsion: 200,
+                    edgeLength: 75
+                },
+                roam: true,
+                draggable: true,
+                label: {
+                    show: true,
+                    position: 'right',
+                    color: 'rgba(255, 255, 255, 0.7)',
+                    fontFamily: 'Plus Jakarta Sans',
+                    fontWeight: '500',
+                    fontSize: 9
+                },
+                data: [
+                    { name: 'Core', symbolSize: 22, itemStyle: { color: '#0075ff' } },
+                    { name: '#python', symbolSize: 12, itemStyle: { color: '#05cd99' } },
+                    { name: '#api', symbolSize: 12, itemStyle: { color: '#05cd99' } },
+                    { name: '#database', symbolSize: 12, itemStyle: { color: '#05cd99' } },
+                    { name: '#security', symbolSize: 12, itemStyle: { color: '#e31a1a' } },
+                    { name: '#auth', symbolSize: 12, itemStyle: { color: '#0075ff' } },
+                    { name: '#cache', symbolSize: 12, itemStyle: { color: '#05cd99' } },
+                    { name: '#redis', symbolSize: 12, itemStyle: { color: '#05cd99' } }
+                ],
+                links: [
+                    { source: 'Core', target: '#python' },
+                    { source: 'Core', target: '#api' },
+                    { source: 'Core', target: '#database' },
+                    { source: 'Core', target: '#security' },
+                    { source: 'Core', target: '#auth' },
+                    { source: 'Core', target: '#cache' },
+                    { source: 'Core', target: '#redis' },
+                    { source: '#python', target: '#api' },
+                    { source: '#database', target: '#redis' },
+                    { source: '#security', target: '#auth' }
+                ],
+                lineStyle: {
+                    color: 'rgba(0, 117, 255, 0.18)',
+                    width: 1.5,
+                    curveness: 0.05
+                }
+            }]
+        };
+        manifoldChart.setOption(manifoldOption);
+
+        // Initialize Panic History Chart
+        const historyData = [0.0002, 0.0002, 0.0002, 0.0002, 0.0002, 0.0002, 0.0002, 0.0002, 0.0002, 0.0002];
+        const timeLabels = ['-18s', '-16s', '-14s', '-12s', '-10s', '-8s', '-6s', '-4s', '-2s', '0s'];
+        const panicChart = echarts.init(document.getElementById('panic-history-chart'));
+        
+        function getPanicOption(data, isRed) {
+            const color = isRed ? '#e31a1a' : '#0075ff';
+            const areaColorStart = isRed ? 'rgba(227, 26, 26, 0.35)' : 'rgba(0, 117, 255, 0.35)';
+            return {
+                tooltip: {
+                    trigger: 'axis',
+                    backgroundColor: '#111c44',
+                    borderColor: 'rgba(255,255,255,0.1)',
+                    textStyle: { color: '#fff', fontFamily: 'JetBrains Mono', fontSize: 10 },
+                    formatter: 'P_Shield: {c}'
+                },
+                grid: { top: 20, bottom: 20, left: 45, right: 20 },
+                xAxis: {
+                    type: 'category',
+                    data: timeLabels,
+                    boundaryGap: false,
+                    axisLine: { lineStyle: { color: 'rgba(255,255,255,0.1)' } },
+                    axisLabel: { color: 'rgba(255,255,255,0.4)', fontFamily: 'JetBrains Mono', fontSize: 9 }
+                },
+                yAxis: {
+                    type: 'value',
+                    min: 0,
+                    max: 1.0,
+                    splitLine: { lineStyle: { color: 'rgba(255,255,255,0.05)' } },
+                    axisLabel: { color: 'rgba(255,255,255,0.4)', fontFamily: 'JetBrains Mono', fontSize: 9 }
+                },
+                series: [{
+                    data: data,
+                    type: 'line',
+                    smooth: true,
+                    showSymbol: false,
+                    lineStyle: { color: color, width: 3 },
+                    areaStyle: {
+                        color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+                            { offset: 0, color: areaColorStart },
+                            { offset: 1, color: 'rgba(0, 0, 0, 0)' }
+                        ])
+                    }
+                }]
+            };
+        }
+        
+        panicChart.setOption(getPanicOption(historyData, {% if shield_active %}true{% else %}false{% endif %}));
+
+        // Resize charts when window resizes
+        window.addEventListener('resize', function () {
+            manifoldChart.resize();
+            panicChart.resize();
+        });
+
+        // HTMX Data-Bridge: Listeners to update charts, values and counts dynamically on swap
+        document.body.addEventListener('htmx:afterSwap', function(evt) {
+            // Update ECharts panic tracker and values when pulse container swaps
+            if (evt.detail.target.id === 'pulse-container') {
+                const bridge = document.getElementById('metric-data-bridge');
+                if (bridge) {
+                    const pShield = parseFloat(bridge.getAttribute('data-p-shield'));
+                    const sigma = parseFloat(bridge.getAttribute('data-sigma'));
+                    const isShieldActive = bridge.getAttribute('data-shield-active') === 'True';
+
+                    // Update top counters
+                    const sigmaEl = document.getElementById('val-sigma');
+                    if (sigmaEl) sigmaEl.textContent = sigma.toFixed(4);
+
+                    const pShieldEl = document.getElementById('val-p-shield');
+                    if (pShieldEl) pShieldEl.textContent = pShield.toFixed(4);
+
+                    // Update top icon
+                    const panicCardIcon = document.getElementById('panic-card-icon');
+                    if (panicCardIcon) {
+                        if (isShieldActive) {
+                            panicCardIcon.className = 'w-12 h-12 rounded-xl bg-[#e31a1a]/20 text-[#e31a1a] border border-[#e31a1a]/30 shadow-[0_0_15px_rgba(227,26,26,0.35)] flex items-center justify-center text-xl animate-pulse';
+                        } else {
+                            panicCardIcon.className = 'w-12 h-12 rounded-xl bg-[#0075ff]/20 text-[#0075ff] border border-[#0075ff]/30 shadow-[0_0_15px_rgba(0,117,255,0.25)] flex items-center justify-center text-xl';
+                        }
+                    }
+
+                    // Update bottom chart data
+                    historyData.push(pShield);
+                    if (historyData.length > 15) {
+                        historyData.shift();
+                    }
+                    
+                    timeLabels.push('0s');
+                    if (timeLabels.length > 15) {
+                        timeLabels.shift();
+                    }
+                    for (let i = 0; i < timeLabels.length; i++) {
+                        const sec = (timeLabels.length - 1 - i) * 2;
+                        timeLabels[i] = sec === 0 ? '0s' : `-${sec}s`;
+                    }
+                    
+                    panicChart.setOption(getPanicOption(historyData, isShieldActive));
+                    
+                    // Update bottom panel style
+                    const bottomPanel = document.getElementById('bottom-panic-panel');
+                    if (bottomPanel) {
+                        if (isShieldActive) {
+                            bottomPanel.className = 'vision-panel rounded-[20px] p-6 shadow-xl w-full transition-all duration-500 border border-[#e31a1a]/50 shadow-[0_0_20px_rgba(227,26,26,0.4)] animate-pulse';
+                        } else {
+                            bottomPanel.className = 'vision-panel rounded-[20px] p-6 shadow-xl w-full transition-all duration-500 border border-[#ffffff]/10';
+                        }
+                    }
+                }
+            }
+
+            // Update top cards counter when cards registry table body swaps
+            if (evt.detail.target.id === 'cards-container') {
+                const count = evt.detail.target.getElementsByTagName('tr').length;
+                const scarsEl = document.getElementById('active-scars-count');
+                if (scarsEl) {
+                    scarsEl.innerHTML = `${count} <span class="text-[10px] text-[#05cd99] font-bold">CARDS</span>`;
+                }
+            }
+        });
+    </script>
+</body>
+</html>

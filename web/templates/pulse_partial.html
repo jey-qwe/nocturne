@@ -1,0 +1,33 @@
+<div id="metric-data-bridge" class="hidden" data-p-shield="{{ p_shield }}" data-sigma="{{ sigma }}" data-trace="{{ trace }}" data-shield-active="{{ shield_active }}"></div>
+<div class="flex flex-col items-center justify-center space-y-6">
+    <div class="relative flex items-center justify-center rounded-full {{ glow_class }}">
+        <div class="radial-progress {{ radial_color }} font-mono font-black text-5xl animate-pulse" style="--value:{{ (p_shield * 100)|int }}; --size:16rem; --thickness:1.6rem;" role="progressbar">
+            {{ (p_shield * 100)|int }}%
+        </div>
+    </div>
+    <div class="text-center">
+        <span class="text-xs font-mono uppercase tracking-widest text-base-content/40 block mb-1">Status: Manifold Threat Level</span>
+        <span class="badge {{ status_badge_color }} badge-lg font-mono font-bold tracking-widest py-3 px-6 text-white border-0">
+            {{ status_text }}
+        </span>
+    </div>
+    <div class="w-full glass-panel rounded-2xl p-5 text-xs font-mono space-y-2 border border-white/5 bg-[#111c44]/30 backdrop-blur-md">
+        <div class="flex justify-between border-b border-white/5 pb-2">
+            <span class="text-base-content/40 uppercase">Sigma Step:</span>
+            <span class="text-secondary font-bold">{{ "%.4f"|format(sigma) }}</span>
+        </div>
+        <div class="flex justify-between border-b border-white/5 pb-2">
+            <span class="text-base-content/40 uppercase">Covariance Trace</span>
+            <span class="text-secondary font-bold">{{ "%.4f"|format(trace) }}</span>
+        </div>
+        <div class="flex justify-between">
+            <span class="text-base-content/40 uppercase">Manifold P_Shield</span>
+            <span class="text-[#0075ff] font-bold">{{ "%.6f"|format(p_shield) }}</span>
+        </div>
+    </div>
+    {% if shield_active %}
+    <div class="w-full alert alert-error animate-pulse shadow-lg font-bold flex justify-center text-lg border-2 border-red-500 rounded-xl py-3 tracking-widest font-mono text-[#e31a1a] bg-[#e31a1a]/10">
+        🚨 SHIELD PROTOCOL FORCED 🚨
+    </div>
+    {% endif %}
+</div>

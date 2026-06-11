@@ -1,0 +1,84 @@
+{% for card in cards %}
+{% if card.card_type.value == "ERROR" or card.card_type == "ERROR" %}
+<!-- Error card (Pale red gradient) -->
+<tr class="border-b border-[#ffffff]/5 bg-gradient-to-r from-[#e31a1a]/10 to-transparent hover:bg-gradient-to-r hover:from-[#e31a1a]/15 hover:to-transparent transition-all duration-300">
+    <td class="py-4 pl-0 font-mono">
+        <div class="font-bold text-white text-xs">{{ card.id[:8] }}</div>
+        <div class="text-[8px] text-[#e31a1a] uppercase font-bold tracking-widest mt-0.5">ERROR</div>
+    </td>
+    <td class="py-4 max-w-[240px] truncate text-xs text-white/80 font-mono" title="{{ card.content }}">{{ card.content }}</td>
+    <td class="py-4">
+        <div class="flex flex-wrap gap-1">
+            {% for tag in card.tags %}
+            <span class="bg-[#e31a1a]/20 text-[#e31a1a] border border-[#e31a1a]/25 text-[8px] px-2 py-0.5 rounded font-mono">#{{ tag.lstrip('#') }}</span>
+            {% endfor %}
+        </div>
+    </td>
+    <td class="py-4">
+        <div class="flex items-center space-x-2.5">
+            <!-- Custom high-end progress bars with real neon drop shadows -->
+            <div class="w-16 bg-slate-950/60 rounded-full h-1.5 overflow-hidden border border-white/5 p-[1px]">
+                <div class="bg-[#e31a1a] h-full rounded-full shadow-[0_0_8px_#e31a1a]" style="width: {{ (card.priority_weight / 2.5 * 100)|int }}%"></div>
+            </div>
+            <span class="text-[9px] font-mono text-white/50 font-bold">{{ "%.2f"|format(card.priority_weight) }}</span>
+        </div>
+    </td>
+    <td class="py-4 pr-0 text-center font-mono font-bold text-[#e31a1a] text-xs">{{ "%.2f"|format(card.utility_score) }}</td>
+</tr>
+
+{% elif card.card_type.value == "CONSTRAINT" or card.card_type == "CONSTRAINT" %}
+<!-- Constraint card (Icy blue gradient with [FROZEN] badge) -->
+<tr class="border-b border-[#ffffff]/5 bg-gradient-to-r from-[#0075ff]/10 to-transparent hover:bg-gradient-to-r hover:from-[#0075ff]/15 hover:to-transparent transition-all duration-300">
+    <td class="py-4 pl-0 font-mono">
+        <div class="font-bold text-white text-xs">{{ card.id[:8] }}</div>
+        <div class="text-[8px] text-[#0075ff] uppercase font-bold tracking-widest mt-0.5 flex items-center space-x-1">
+            <span>CONSTRAINT</span>
+            <span class="text-[7px] bg-[#0075ff]/20 text-[#0075ff] px-1.5 py-0.5 rounded border border-[#0075ff]/40 animate-pulse">FROZEN</span>
+        </div>
+    </td>
+    <td class="py-4 max-w-[240px] truncate text-xs text-white/80 font-mono" title="{{ card.content }}">{{ card.content }}</td>
+    <td class="py-4">
+        <div class="flex flex-wrap gap-1">
+            {% for tag in card.tags %}
+            <span class="bg-[#0075ff]/20 text-[#0075ff] border border-[#0075ff]/25 text-[8px] px-2 py-0.5 rounded font-mono">#{{ tag.lstrip('#') }}</span>
+            {% endfor %}
+        </div>
+    </td>
+    <td class="py-4">
+        <div class="flex items-center space-x-2.5">
+            <div class="w-16 bg-slate-950/60 rounded-full h-1.5 overflow-hidden border border-white/5 p-[1px]">
+                <div class="bg-[#0075ff] h-full rounded-full shadow-[0_0_8px_#0075ff]" style="width: {{ (card.priority_weight / 2.5 * 100)|int }}%"></div>
+            </div>
+            <span class="text-[9px] font-mono text-white/50 font-bold">{{ "%.2f"|format(card.priority_weight) }}</span>
+        </div>
+    </td>
+    <td class="py-4 pr-0 text-center font-mono font-bold text-[#0075ff] text-xs">{{ "%.2f"|format(card.utility_score) }}</td>
+</tr>
+
+{% else %}
+<!-- Knowledge card -->
+<tr class="border-b border-[#ffffff]/5 hover:bg-[#ffffff]/5 transition-all duration-300">
+    <td class="py-4 pl-0 font-mono">
+        <div class="font-bold text-white text-xs">{{ card.id[:8] }}</div>
+        <div class="text-[8px] text-white/40 uppercase font-bold tracking-widest mt-0.5">KNOWLEDGE</div>
+    </td>
+    <td class="py-4 max-w-[240px] truncate text-xs text-white/80 font-mono" title="{{ card.content }}">{{ card.content }}</td>
+    <td class="py-4">
+        <div class="flex flex-wrap gap-1">
+            {% for tag in card.tags %}
+            <span class="bg-slate-800 text-slate-300 border border-slate-700 text-[8px] px-2 py-0.5 rounded font-mono">#{{ tag.lstrip('#') }}</span>
+            {% endfor %}
+        </div>
+    </td>
+    <td class="py-4">
+        <div class="flex items-center space-x-2.5">
+            <div class="w-16 bg-slate-950/60 rounded-full h-1.5 overflow-hidden border border-white/5 p-[1px]">
+                <div class="bg-[#05cd99] h-full rounded-full shadow-[0_0_8px_#05cd99]" style="width: {{ (card.priority_weight / 2.5 * 100)|int }}%"></div>
+            </div>
+            <span class="text-[9px] font-mono text-white/50 font-bold">{{ "%.2f"|format(card.priority_weight) }}</span>
+        </div>
+    </td>
+    <td class="py-4 pr-0 text-center font-mono font-bold text-slate-300 text-xs">{{ "%.2f"|format(card.utility_score) }}</td>
+</tr>
+{% endif %}
+{% endfor %}

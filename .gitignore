@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.gemini/
+*.log
+.venv/
+venv/
+env/
