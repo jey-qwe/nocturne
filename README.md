@@ -1,4 +1,4 @@
-# nocturne
+
 first take of a sloppy mvp that i tried, gonna be changed n revamped multiple times. but i doubt its gonna die, uhhh if you're actually seeing this and have questions or criticism or just anything to ask about then ur free to do so i dont mind anything
 so far by the description that ill show here its a multi agent system including 4 (currently 3) innovative agents, actually fuck it im too lazy to write it myself take the ai slop 
 # Nocturne 🟣
